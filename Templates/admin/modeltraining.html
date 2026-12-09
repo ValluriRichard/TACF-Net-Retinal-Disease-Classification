@@ -1,0 +1,30 @@
+{% extends 'admin/adminbase.html' %}
+
+{% block title %}Model Training - Admin{% endblock %}
+{% block header_title %}Model Training Monitor{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="text-sm font-semibold text-slate-500">Epoch Progress</h4>
+        <p class="text-3xl font-extrabold text-slate-900 mt-2">18 / 50</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="text-sm font-semibold text-slate-500">Current Loss</h4>
+        <p class="text-3xl font-extrabold text-indigo-600 mt-2">0.0241</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="text-sm font-semibold text-slate-500">Validation Accuracy</h4>
+        <p class="text-3xl font-extrabold text-emerald-600 mt-2">94.8%</p>
+    </div>
+</div>
+
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <h3 class="text-lg font-bold mb-4">Training Console Log</h3>
+    <div class="bg-slate-900 text-green-400 p-4 rounded-lg font-mono text-xs h-64 overflow-y-auto space-y-1">
+        <p>[INFO] Initializing model parameters...</p>
+        <p>[INFO] Batch size set to 32, Learning Rate: 0.001</p>
+        <p>[STEP] Epoch 18 completed - loss: 0.0241 - val_loss: 0.0298 - accuracy: 0.9482</p>
+    </div>
+</div>
+{% endblock %}

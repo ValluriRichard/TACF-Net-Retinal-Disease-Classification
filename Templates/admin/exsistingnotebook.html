@@ -1,0 +1,908 @@
+{% extends 'admin/adminbase.html' %}
+
+{% block title %}Existing System - Admin{% endblock %}
+{% block header_title %}Existing System Analysis{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     PAGE INTRO
+     ========================================================= -->
+<div class="glass-card rounded-3xl p-6 sm:p-7 mb-6">
+
+    <div class="flex flex-col lg:flex-row lg:items-start
+                lg:justify-between gap-5">
+
+        <div>
+
+            <div class="flex items-center gap-2 mb-3">
+
+                <span class="w-9 h-9 rounded-xl
+                             bg-amber-50 text-amber-600
+                             flex items-center justify-center">
+
+                    <svg class="w-4.5 h-4.5"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M9 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-4"/>
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M15 3h6v6"/>
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M10 14L21 3"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="text-[10px] uppercase
+                             tracking-[0.18em]
+                             font-bold text-amber-600">
+                    Baseline Architecture
+                </span>
+
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-black
+                       tracking-tight text-slate-900">
+                Existing Retinal Disease Stratification System
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-2 max-w-3xl leading-6">
+                Foundational-model based retinal image analysis using
+                CNN and Transformer representations with self-supervised
+                pretraining and downstream task adaptation.
+            </p>
+
+        </div>
+
+        <span class="inline-flex items-center gap-2
+                     self-start px-3.5 py-2 rounded-full
+                     bg-amber-50 border border-amber-200
+                     text-amber-700 text-xs font-bold">
+
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+
+            Existing System
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ARCHITECTURE OVERVIEW
+     ========================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+
+    <!-- ARCHITECTURE -->
+    <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+
+        <div class="flex items-center justify-between mb-5">
+
+            <div>
+
+                <p class="text-[10px] uppercase
+                          tracking-[0.18em]
+                          font-bold text-indigo-500">
+                    Architecture
+                </p>
+
+                <h4 class="text-lg font-extrabold
+                           text-slate-900 mt-1">
+                    Existing Model Pipeline
+                </h4>
+
+            </div>
+
+            <span class="px-2.5 py-1 rounded-lg
+                         bg-slate-100 text-slate-500
+                         text-[10px] font-bold">
+                BASELINE
+            </span>
+
+        </div>
+
+
+        <!-- PIPELINE -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+            <!-- RESNET -->
+            <div class="rounded-2xl p-4
+                        bg-indigo-50/70
+                        border border-indigo-100">
+
+                <div class="w-9 h-9 rounded-xl
+                            bg-white text-indigo-600
+                            flex items-center justify-center
+                            shadow-sm mb-3">
+
+                    <span class="font-black text-xs">
+                        CNN
+                    </span>
+
+                </div>
+
+                <h5 class="font-bold text-sm text-slate-800">
+                    ResNet-50
+                </h5>
+
+                <p class="text-[11px] text-slate-500 mt-1">
+                    DINO
+                </p>
+
+                <div class="mt-3 px-2.5 py-1.5
+                            rounded-lg bg-white/80
+                            text-[10px] font-semibold
+                            text-indigo-600">
+                    93.53% Accuracy
+                </div>
+
+            </div>
+
+
+            <!-- VIT IBOT -->
+            <div class="rounded-2xl p-4
+                        bg-violet-50/70
+                        border border-violet-100">
+
+                <div class="w-9 h-9 rounded-xl
+                            bg-white text-violet-600
+                            flex items-center justify-center
+                            shadow-sm mb-3">
+
+                    <span class="font-black text-xs">
+                        ViT
+                    </span>
+
+                </div>
+
+                <h5 class="font-bold text-sm text-slate-800">
+                    ViT-B/16
+                </h5>
+
+                <p class="text-[11px] text-slate-500 mt-1">
+                    iBOT
+                </p>
+
+                <div class="mt-3 px-2.5 py-1.5
+                            rounded-lg bg-white/80
+                            text-[10px] font-semibold
+                            text-violet-600">
+                    90.96% Accuracy
+                </div>
+
+            </div>
+
+
+            <!-- VIT DINOV2 -->
+            <div class="rounded-2xl p-4
+                        bg-rose-50/70
+                        border border-rose-100">
+
+                <div class="w-9 h-9 rounded-xl
+                            bg-white text-rose-600
+                            flex items-center justify-center
+                            shadow-sm mb-3">
+
+                    <span class="font-black text-xs">
+                        ViT
+                    </span>
+
+                </div>
+
+                <h5 class="font-bold text-sm text-slate-800">
+                    ViT-B/16
+                </h5>
+
+                <p class="text-[11px] text-slate-500 mt-1">
+                    DINOv2
+                </p>
+
+                <div class="mt-3 px-2.5 py-1.5
+                            rounded-lg bg-white/80
+                            text-[10px] font-semibold
+                            text-rose-600">
+                    76.48% Accuracy
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLOW -->
+        <div class="mt-5 p-4 rounded-2xl
+                    bg-slate-50/80
+                    border border-slate-200/70">
+
+            <div class="flex flex-wrap items-center
+                        justify-center gap-2 text-[10px]
+                        font-bold text-slate-500">
+
+                <span class="px-3 py-2 rounded-lg bg-white
+                             border border-slate-200">
+                    Retinal Images
+                </span>
+
+                <span class="text-slate-300">→</span>
+
+                <span class="px-3 py-2 rounded-lg bg-white
+                             border border-slate-200">
+                    Self-Supervised Pretraining
+                </span>
+
+                <span class="text-slate-300">→</span>
+
+                <span class="px-3 py-2 rounded-lg bg-white
+                             border border-slate-200">
+                    Task Adaptation
+                </span>
+
+                <span class="text-slate-300">→</span>
+
+                <span class="px-3 py-2 rounded-lg
+                             bg-indigo-50 border border-indigo-100
+                             text-indigo-600">
+                    Disease Classification
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DATA / TASK PROFILE -->
+    <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+
+        <p class="text-[10px] uppercase
+                  tracking-[0.18em]
+                  font-bold text-indigo-500">
+            Experimental Profile
+        </p>
+
+        <h4 class="text-lg font-extrabold
+                   text-slate-900 mt-1 mb-5">
+            Existing System Scope
+        </h4>
+
+
+        <div class="space-y-3">
+
+            <div class="flex items-center justify-between
+                        p-3.5 rounded-2xl
+                        bg-slate-50/80
+                        border border-slate-200/60">
+
+                <span class="text-xs font-semibold
+                             text-slate-500">
+                    Imaging Modalities
+                </span>
+
+                <span class="text-xs font-bold
+                             text-slate-800">
+                    Fundus + OCT
+                </span>
+
+            </div>
+
+
+            <div class="flex items-center justify-between
+                        p-3.5 rounded-2xl
+                        bg-slate-50/80
+                        border border-slate-200/60">
+
+                <span class="text-xs font-semibold
+                             text-slate-500">
+                    Disease Categories
+                </span>
+
+                <span class="text-xs font-bold
+                             text-slate-800">
+                    6 Classes
+                </span>
+
+            </div>
+
+
+            <div class="flex items-center justify-between
+                        p-3.5 rounded-2xl
+                        bg-slate-50/80
+                        border border-slate-200/60">
+
+                <span class="text-xs font-semibold
+                             text-slate-500">
+                    Learning Strategy
+                </span>
+
+                <span class="text-xs font-bold
+                             text-slate-800">
+                    Self-Supervised
+                </span>
+
+            </div>
+
+
+            <div class="flex items-center justify-between
+                        p-3.5 rounded-2xl
+                        bg-slate-50/80
+                        border border-slate-200/60">
+
+                <span class="text-xs font-semibold
+                             text-slate-500">
+                    Adaptation
+                </span>
+
+                <span class="text-xs font-bold
+                             text-slate-800">
+                    Fine-Tuning
+                </span>
+
+            </div>
+
+
+            <div class="flex items-center justify-between
+                        p-3.5 rounded-2xl
+                        bg-slate-50/80
+                        border border-slate-200/60">
+
+                <span class="text-xs font-semibold
+                             text-slate-500">
+                    Explainability
+                </span>
+
+                <span class="text-xs font-bold
+                             text-slate-800">
+                    4 XAI Methods
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PERFORMANCE METRICS
+     ========================================================= -->
+<div class="glass-card rounded-3xl p-6 mb-6">
+
+    <div class="flex flex-col sm:flex-row
+                sm:items-end sm:justify-between
+                gap-3 mb-6">
+
+        <div>
+
+            <p class="text-[10px] uppercase
+                      tracking-[0.18em]
+                      font-bold text-indigo-500">
+                Benchmark Results
+            </p>
+
+            <h4 class="text-xl font-extrabold
+                       text-slate-900 mt-1">
+                Six-Class Multimodal Classification
+            </h4>
+
+            <p class="text-xs text-slate-500 mt-1">
+                Reported accuracy values from the existing system.
+            </p>
+
+        </div>
+
+        <span class="text-[10px] font-semibold
+                     text-slate-400">
+            Higher accuracy = stronger classification performance
+        </span>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- RESNET DINO -->
+        <div class="rounded-2xl p-5
+                    bg-white/70
+                    border border-indigo-100">
+
+            <div class="flex justify-between
+                        items-center mb-3">
+
+                <span class="text-xs font-bold
+                             text-slate-700">
+                    ResNet-DINO
+                </span>
+
+                <span class="text-xs font-black
+                             text-indigo-600">
+                    93.53%
+                </span>
+
+            </div>
+
+            <div class="w-full h-2 rounded-full
+                        bg-slate-100 overflow-hidden">
+
+                <div class="h-full rounded-full
+                            bg-indigo-500"
+                     style="width:93.53%">
+                </div>
+
+            </div>
+
+            <p class="text-[10px] text-slate-400 mt-2">
+                Highest reported accuracy
+            </p>
+
+        </div>
+
+
+        <!-- VIT IBOT -->
+        <div class="rounded-2xl p-5
+                    bg-white/70
+                    border border-violet-100">
+
+            <div class="flex justify-between
+                        items-center mb-3">
+
+                <span class="text-xs font-bold
+                             text-slate-700">
+                    ViT-iBOT
+                </span>
+
+                <span class="text-xs font-black
+                             text-violet-600">
+                    90.96%
+                </span>
+
+            </div>
+
+            <div class="w-full h-2 rounded-full
+                        bg-slate-100 overflow-hidden">
+
+                <div class="h-full rounded-full
+                            bg-violet-500"
+                     style="width:90.96%">
+                </div>
+
+            </div>
+
+            <p class="text-[10px] text-slate-400 mt-2">
+                Competitive Transformer baseline
+            </p>
+
+        </div>
+
+
+        <!-- VIT DINOV2 -->
+        <div class="rounded-2xl p-5
+                    bg-white/70
+                    border border-rose-100">
+
+            <div class="flex justify-between
+                        items-center mb-3">
+
+                <span class="text-xs font-bold
+                             text-slate-700">
+                    ViT-DINOv2
+                </span>
+
+                <span class="text-xs font-black
+                             text-rose-600">
+                    76.48%
+                </span>
+
+            </div>
+
+            <div class="w-full h-2 rounded-full
+                        bg-slate-100 overflow-hidden">
+
+                <div class="h-full rounded-full
+                            bg-rose-500"
+                     style="width:76.48%">
+                </div>
+
+            </div>
+
+            <p class="text-[10px] text-slate-400 mt-2">
+                Lower-performing baseline
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPARISON -->
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+        <div class="p-3 rounded-xl bg-indigo-50/70
+                    border border-indigo-100">
+
+            <p class="text-[10px] uppercase
+                      tracking-wider font-bold
+                      text-indigo-500">
+                Best Baseline
+            </p>
+
+            <p class="text-sm font-extrabold
+                      text-slate-800 mt-1">
+                ResNet-DINO
+            </p>
+
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50
+                    border border-slate-200">
+
+            <p class="text-[10px] uppercase
+                      tracking-wider font-bold
+                      text-slate-400">
+                Accuracy Gap
+            </p>
+
+            <p class="text-sm font-extrabold
+                      text-slate-800 mt-1">
+                17.05 pts
+            </p>
+
+        </div>
+
+        <div class="p-3 rounded-xl bg-rose-50/70
+                    border border-rose-100">
+
+            <p class="text-[10px] uppercase
+                      tracking-wider font-bold
+                      text-rose-500">
+                Lowest Baseline
+            </p>
+
+            <p class="text-sm font-extrabold
+                      text-slate-800 mt-1">
+                ViT-DINOv2
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     XAI METHODS
+     ========================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+    <div class="glass-card rounded-3xl p-6">
+
+        <p class="text-[10px] uppercase
+                  tracking-[0.18em]
+                  font-bold text-indigo-500">
+            Explainability
+        </p>
+
+        <h4 class="text-lg font-extrabold
+                   text-slate-900 mt-1 mb-4">
+            Existing XAI Methods
+        </h4>
+
+        <div class="grid grid-cols-2 gap-3">
+
+            <div class="p-4 rounded-2xl
+                        bg-indigo-50/60
+                        border border-indigo-100">
+
+                <p class="text-sm font-bold text-slate-800">
+                    Integrated Gradients
+                </p>
+
+                <p class="text-[10px] text-slate-500 mt-1">
+                    Attribution-based explanation
+                </p>
+
+            </div>
+
+            <div class="p-4 rounded-2xl
+                        bg-violet-50/60
+                        border border-violet-100">
+
+                <p class="text-sm font-bold text-slate-800">
+                    DeepLIFT
+                </p>
+
+                <p class="text-[10px] text-slate-500 mt-1">
+                    Feature contribution analysis
+                </p>
+
+            </div>
+
+            <div class="p-4 rounded-2xl
+                        bg-sky-50/60
+                        border border-sky-100">
+
+                <p class="text-sm font-bold text-slate-800">
+                    GradientSHAP
+                </p>
+
+                <p class="text-[10px] text-slate-500 mt-1">
+                    Gradient-based attribution
+                </p>
+
+            </div>
+
+            <div class="p-4 rounded-2xl
+                        bg-amber-50/60
+                        border border-amber-100">
+
+                <p class="text-sm font-bold text-slate-800">
+                    Activation Maximization
+                </p>
+
+                <p class="text-[10px] text-slate-500 mt-1">
+                    Representation visualization
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIMITATIONS -->
+    <div class="glass-card rounded-3xl p-6">
+
+        <p class="text-[10px] uppercase
+                  tracking-[0.18em]
+                  font-bold text-rose-500">
+            Baseline Assessment
+        </p>
+
+        <h4 class="text-lg font-extrabold
+                   text-slate-900 mt-1 mb-4">
+            Identified Limitations
+        </h4>
+
+        <div class="space-y-2.5">
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">01</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Architecture-dependent performance across
+                    different learning objectives.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">02</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Transformer sensitivity under limited-data
+                    conditions.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">03</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Localization of morphological biomarkers does
+                    not necessarily guarantee accurate classification.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">04</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    CNN representations may lack straightforward
+                    anatomical grounding for clinical validation.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">05</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Large or hybrid architectures can introduce
+                    computational overhead.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">06</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Downstream clinical tasks still require
+                    task-specific adaptation and fine-tuning.
+                </p>
+
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl
+                        bg-rose-50/50
+                        border border-rose-100">
+
+                <span class="text-rose-500 font-black">07</span>
+
+                <p class="text-xs text-slate-600 leading-5">
+                    Acquisition and institutional heterogeneity
+                    remains a generalization challenge.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     EXISTING NOTEBOOK REPRESENTATION
+     ========================================================= -->
+<div class="glass-card rounded-3xl overflow-hidden">
+
+    <div class="p-6 border-b border-slate-200/60">
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-xl
+                        bg-slate-900 text-white
+                        flex items-center justify-center">
+
+                <svg class="w-5 h-5"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     viewBox="0 0 24 24">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M8 9l3 3-3 3"/>
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M13 16h3"/>
+
+                    <rect x="3" y="4"
+                          width="18" height="16"
+                          rx="2"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <p class="text-[10px] uppercase
+                          tracking-[0.18em]
+                          font-bold text-slate-400">
+                    Notebook Reference
+                </p>
+
+                <h4 class="text-lg font-extrabold
+                           text-slate-900">
+                    Existing Approach Execution
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="p-6">
+
+        <div class="rounded-2xl overflow-hidden
+                    border border-slate-800
+                    bg-slate-950 shadow-inner">
+
+            <!-- CODE HEADER -->
+            <div class="px-4 py-3
+                        border-b border-slate-800
+                        flex items-center justify-between">
+
+                <div class="flex gap-1.5">
+
+                    <span class="w-2.5 h-2.5
+                                 rounded-full bg-rose-400"></span>
+
+                    <span class="w-2.5 h-2.5
+                                 rounded-full bg-amber-400"></span>
+
+                    <span class="w-2.5 h-2.5
+                                 rounded-full bg-emerald-400"></span>
+
+                </div>
+
+                <span class="text-[10px]
+                             font-mono text-slate-500">
+                    existing_system_baseline.ipynb
+                </span>
+
+            </div>
+
+
+            <!-- CODE -->
+            <pre class="p-5 overflow-x-auto
+                        text-[11px] leading-6
+                        font-mono text-slate-300"><code><span class="text-violet-400"># Existing Retinal Disease Stratification</span>
+
+<span class="text-sky-400">modalities</span> = [<span class="text-emerald-400">"Fundus"</span>, <span class="text-emerald-400">"OCT"</span>]
+
+<span class="text-sky-400">backbones</span> = {
+    <span class="text-emerald-400">"ResNet-50"</span>: <span class="text-emerald-400">"DINO"</span>,
+    <span class="text-emerald-400">"ViT-B/16"</span>: <span class="text-emerald-400">"iBOT"</span>,
+    <span class="text-emerald-400">"ViT-B/16"</span>: <span class="text-emerald-400">"DINOv2"</span>
+}
+
+<span class="text-sky-400">disease_classes</span> = [
+    <span class="text-emerald-400">"AMD"</span>,
+    <span class="text-emerald-400">"Diabetic Retinopathy"</span>,
+    <span class="text-emerald-400">"Glaucoma"</span>,
+    <span class="text-emerald-400">"Maculopathy"</span>,
+    <span class="text-emerald-400">"Normal Retina"</span>,
+    <span class="text-emerald-400">"Retinal Detachment"</span>
+]
+
+<span class="text-slate-500"># Downstream task adaptation</span>
+<span class="text-sky-400">model</span>.fine_tune(task=<span class="text-emerald-400">"retinal_classification"</span>)
+
+<span class="text-slate-500"># Reported six-class results</span>
+<span class="text-sky-400">results</span> = {
+    <span class="text-emerald-400">"ResNet-DINO"</span>: <span class="text-orange-400">0.9353</span>,
+    <span class="text-emerald-400">"ViT-iBOT"</span>: <span class="text-orange-400">0.9096</span>,
+    <span class="text-emerald-400">"ViT-DINOv2"</span>: <span class="text-orange-400">0.7648</span>
+}</code></pre>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

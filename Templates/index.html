@@ -1,0 +1,843 @@
+{% extends 'base.html' %}
+
+{% block title %}Edugen | Explainable Retinal AI Platform{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="relative min-h-[calc(100vh-190px)] flex items-center">
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+
+        <!-- LEFT CONTENT -->
+        <div class="animate-fade-up">
+
+            <!-- Eyebrow -->
+            <div class="inline-flex items-center gap-2
+                        glass rounded-full
+                        px-4 py-2 mb-6">
+
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="absolute inline-flex
+                                 h-full w-full
+                                 rounded-full
+                                 bg-emerald-400
+                                 opacity-60
+                                 animate-ping">
+                    </span>
+
+                    <span class="relative inline-flex
+                                 rounded-full
+                                 h-2.5 w-2.5
+                                 bg-emerald-500">
+                    </span>
+                </span>
+
+                <span class="text-xs font-bold
+                             uppercase tracking-[0.16em]
+                             text-slate-600">
+                    AI Research Platform
+                </span>
+
+            </div>
+
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl
+                       xl:text-7xl
+                       font-black
+                       tracking-tight
+                       leading-[1.05]
+                       text-slate-950">
+
+                Explainable AI for
+
+                <span class="block mt-2
+                             bg-gradient-to-r
+                             from-indigo-600
+                             via-violet-600
+                             to-sky-500
+                             bg-clip-text
+                             text-transparent">
+                    Retinal Disease
+                </span>
+
+                <span class="block mt-2">
+                    Research
+                </span>
+
+            </h1>
+
+
+            <!-- Description -->
+            <p class="mt-7
+                      text-base sm:text-lg
+                      leading-8
+                      text-slate-600
+                      max-w-xl">
+
+                Explore machine learning experiments, model training,
+                real-time evaluation, performance tracking, and
+                explainable retinal disease analysis through a unified
+                research platform.
+
+            </p>
+
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row
+                        gap-3
+                        mt-9">
+
+                <a href="{% url 'register' %}"
+                   class="btn-primary
+                          inline-flex items-center justify-center gap-2
+                          rounded-xl
+                          px-6 py-3.5
+                          text-sm font-bold
+                          text-white">
+
+                    <span class="relative z-10">
+                        Get Started
+                    </span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="relative z-10 w-4 h-4"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="2">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+
+                    </svg>
+
+                </a>
+
+
+                <a href="{% url 'loginn' %}"
+                   class="glass
+                          inline-flex items-center justify-center gap-2
+                          rounded-xl
+                          px-6 py-3.5
+                          text-sm font-bold
+                          text-slate-700
+                          hover:bg-white/80
+                          transition-all duration-300
+                          hover:-translate-y-0.5">
+
+                    Sign In
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-4 h-4"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="2">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M5 12h14m-6-6l6 6-6 6"/>
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+            <!-- Quick Stats -->
+            <div class="flex flex-wrap
+                        items-center
+                        gap-x-8 gap-y-4
+                        mt-10 pt-7
+                        border-t border-slate-200/70">
+
+                <div>
+                    <p class="text-2xl font-black text-slate-900">
+                        15+
+                    </p>
+
+                    <p class="text-xs font-medium text-slate-500 mt-1">
+                        Heterogeneous Datasets
+                    </p>
+                </div>
+
+                <div class="w-px h-9 bg-slate-200 hidden sm:block"></div>
+
+                <div>
+                    <p class="text-2xl font-black text-slate-900">
+                        AI
+                    </p>
+
+                    <p class="text-xs font-medium text-slate-500 mt-1">
+                        Explainable Research
+                    </p>
+                </div>
+
+                <div class="w-px h-9 bg-slate-200 hidden sm:block"></div>
+
+                <div>
+                    <p class="text-2xl font-black text-slate-900">
+                        ML
+                    </p>
+
+                    <p class="text-xs font-medium text-slate-500 mt-1">
+                        Training & Evaluation
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT VISUAL -->
+        <div class="relative
+                    min-h-[480px]
+                    lg:min-h-[560px]
+                    flex items-center justify-center
+                    animate-fade-up"
+             style="animation-delay: 0.15s;">
+
+            <!-- Background Glow -->
+            <div class="absolute
+                        w-72 h-72
+                        sm:w-96 sm:h-96
+                        rounded-full
+                        bg-indigo-400/15
+                        blur-3xl
+                        animate-pulse-soft">
+            </div>
+
+
+            <!-- Main Glass Research Visualization -->
+            <div class="glass-strong
+                        relative
+                        w-full max-w-lg
+                        rounded-[2rem]
+                        p-5 sm:p-6
+                        rotate-1
+                        hover:rotate-0
+                        transition-transform duration-700">
+
+                <!-- Top Bar -->
+                <div class="flex items-center justify-between mb-5">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-10 h-10
+                                    rounded-xl
+                                    bg-indigo-500/10
+                                    border border-indigo-200/60
+                                    flex items-center justify-center">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-5 h-5 text-indigo-600"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M2.5 12C4.8 7.8 8 5.7 12 5.7c4 0 7.2 2.1 9.5 6.3-2.3 4.2-5.5 6.3-9.5 6.3S4.8 16.2 2.5 12Z"/>
+
+                                <circle cx="12"
+                                        cy="12"
+                                        r="3.2"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-sm font-bold text-slate-800">
+                                Retinal AI Analysis
+                            </p>
+
+                            <p class="text-xs text-slate-500">
+                                Research environment
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="px-2.5 py-1
+                                 rounded-full
+                                 bg-emerald-500/10
+                                 border border-emerald-200/60
+                                 text-[10px]
+                                 font-bold
+                                 uppercase
+                                 tracking-wider
+                                 text-emerald-600">
+                        Active
+                    </span>
+
+                </div>
+
+
+                <!-- Simulated OCT Visualization -->
+                <div class="relative
+                            h-48 sm:h-56
+                            rounded-2xl
+                            overflow-hidden
+                            bg-slate-950">
+
+                    <!-- Grid -->
+                    <div class="absolute inset-0 opacity-20"
+                         style="
+                            background-image:
+                            linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+                            background-size: 32px 32px;
+                         ">
+                    </div>
+
+                    <!-- Retinal-style layers -->
+                    <div class="absolute inset-x-5 top-[30%] h-[2px]
+                                bg-gradient-to-r
+                                from-transparent
+                                via-cyan-300
+                                to-transparent
+                                opacity-70">
+                    </div>
+
+                    <div class="absolute inset-x-8 top-[42%] h-[3px]
+                                bg-gradient-to-r
+                                from-transparent
+                                via-indigo-300
+                                to-transparent
+                                opacity-80
+                                blur-[1px]">
+                    </div>
+
+                    <div class="absolute inset-x-6 top-[54%] h-[2px]
+                                bg-gradient-to-r
+                                from-transparent
+                                via-violet-300
+                                to-transparent
+                                opacity-75">
+                    </div>
+
+                    <div class="absolute inset-x-12 top-[66%] h-[3px]
+                                bg-gradient-to-r
+                                from-transparent
+                                via-sky-300
+                                to-transparent
+                                opacity-65
+                                blur-[1px]">
+                    </div>
+
+
+                    <!-- Scan Line -->
+                    <div class="absolute top-0 bottom-0 left-[42%]
+                                w-px
+                                bg-cyan-300/70
+                                shadow-[0_0_18px_rgba(103,232,249,0.9)]">
+                    </div>
+
+
+                    <!-- Center Label -->
+                    <div class="absolute inset-0
+                                flex items-center justify-center">
+
+                        <div class="glass-dark
+                                    rounded-xl
+                                    px-4 py-2
+                                    text-center">
+
+                            <p class="text-[10px]
+                                      uppercase
+                                      tracking-[0.2em]
+                                      text-slate-400">
+                                Imaging Analysis
+                            </p>
+
+                            <p class="text-sm
+                                      font-bold
+                                      text-white
+                                      mt-1">
+                                OCT Feature Map
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Model Pipeline -->
+                <div class="grid grid-cols-3 gap-2 mt-4">
+
+                    <div class="glass rounded-xl p-3 text-center">
+
+                        <div class="w-8 h-8 mx-auto
+                                    rounded-lg
+                                    bg-indigo-500/10
+                                    flex items-center justify-center">
+
+                            <span class="text-xs
+                                         font-black
+                                         text-indigo-600">
+                                CNN
+                            </span>
+
+                        </div>
+
+                        <p class="text-[10px]
+                                  font-semibold
+                                  text-slate-600
+                                  mt-2">
+                            Local Features
+                        </p>
+
+                    </div>
+
+
+                    <div class="glass rounded-xl p-3 text-center">
+
+                        <div class="w-8 h-8 mx-auto
+                                    rounded-lg
+                                    bg-violet-500/10
+                                    flex items-center justify-center">
+
+                            <span class="text-xs
+                                         font-black
+                                         text-violet-600">
+                                SW
+                            </span>
+
+                        </div>
+
+                        <p class="text-[10px]
+                                  font-semibold
+                                  text-slate-600
+                                  mt-2">
+                            Multi-Scale
+                        </p>
+
+                    </div>
+
+
+                    <div class="glass rounded-xl p-3 text-center">
+
+                        <div class="w-8 h-8 mx-auto
+                                    rounded-lg
+                                    bg-sky-500/10
+                                    flex items-center justify-center">
+
+                            <span class="text-xs
+                                         font-black
+                                         text-sky-600">
+                                ViT
+                            </span>
+
+                        </div>
+
+                        <p class="text-[10px]
+                                  font-semibold
+                                  text-slate-600
+                                  mt-2">
+                            Global Context
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Analysis Footer -->
+                <div class="mt-4
+                            rounded-xl
+                            bg-slate-900/[0.035]
+                            border border-white/60
+                            px-4 py-3
+                            flex items-center justify-between">
+
+                    <div>
+
+                        <p class="text-[10px]
+                                  uppercase
+                                  tracking-wider
+                                  font-bold
+                                  text-slate-400">
+                            Architecture
+                        </p>
+
+                        <p class="text-sm
+                                  font-bold
+                                  text-slate-800
+                                  mt-0.5">
+                            Tri-Branch AI Fusion
+                        </p>
+
+                    </div>
+
+                    <div class="w-9 h-9
+                                rounded-lg
+                                bg-indigo-500/10
+                                flex items-center justify-center">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4 text-indigo-600"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M13 7h8m0 0v8m0-8l-8 8M3 17V7a2 2 0 012-2h4"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Floating Metric Card -->
+            <div class="glass-strong
+                        absolute
+                        -left-3 sm:-left-8
+                        top-12
+                        rounded-2xl
+                        px-4 py-3
+                        shadow-xl
+                        animate-float-medium">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-9 h-9
+                                rounded-xl
+                                bg-emerald-500/10
+                                flex items-center justify-center">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4 text-emerald-600"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 13l4 4L19 7"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <p class="text-[10px]
+                                  uppercase
+                                  tracking-wider
+                                  font-bold
+                                  text-slate-400">
+                            Evaluation
+                        </p>
+
+                        <p class="text-sm
+                                  font-black
+                                  text-slate-800">
+                            Multi-Metric
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Floating Explainability Card -->
+            <div class="glass-strong
+                        absolute
+                        -right-2 sm:-right-7
+                        bottom-16
+                        rounded-2xl
+                        px-4 py-3
+                        shadow-xl
+                        animate-float-slow">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-9 h-9
+                                rounded-xl
+                                bg-violet-500/10
+                                flex items-center justify-center">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4 text-violet-600"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <circle cx="12"
+                                    cy="12"
+                                    r="8"/>
+
+                            <path stroke-linecap="round"
+                                  d="M12 8v8M8 12h8"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <p class="text-[10px]
+                                  uppercase
+                                  tracking-wider
+                                  font-bold
+                                  text-slate-400">
+                            Explainability
+                        </p>
+
+                        <p class="text-sm
+                                  font-black
+                                  text-slate-800">
+                            XAI Ready
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORM CAPABILITIES -->
+<section class="mt-16 sm:mt-20">
+
+    <div class="text-center max-w-2xl mx-auto mb-10">
+
+        <span class="text-xs
+                     font-bold
+                     uppercase
+                     tracking-[0.2em]
+                     text-indigo-600">
+            Research Workflow
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl
+                   font-black
+                   tracking-tight
+                   text-slate-900
+                   mt-2">
+            From experimentation to explainability
+        </h2>
+
+        <p class="text-sm sm:text-base
+                  leading-7
+                  text-slate-500
+                  mt-3">
+            A unified environment for managing machine learning
+            experiments, model development, evaluation, and
+            explainable analysis.
+        </p>
+
+    </div>
+
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Card 1 -->
+        <div class="glass rounded-2xl p-5
+                    hover:-translate-y-1
+                    hover:bg-white/75
+                    transition-all duration-300">
+
+            <div class="w-11 h-11
+                        rounded-xl
+                        bg-indigo-500/10
+                        border border-indigo-200/50
+                        flex items-center justify-center">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-indigo-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8V5"/>
+
+                </svg>
+
+            </div>
+
+            <h3 class="font-bold text-slate-800 mt-4">
+                Model Training
+            </h3>
+
+            <p class="text-sm
+                      leading-6
+                      text-slate-500
+                      mt-2">
+                Monitor training workflows, experiments,
+                checkpoints, and model performance.
+            </p>
+
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="glass rounded-2xl p-5
+                    hover:-translate-y-1
+                    hover:bg-white/75
+                    transition-all duration-300">
+
+            <div class="w-11 h-11
+                        rounded-xl
+                        bg-violet-500/10
+                        border border-violet-200/50
+                        flex items-center justify-center">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-violet-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <rect x="3"
+                          y="3"
+                          width="18"
+                          height="18"
+                          rx="3"/>
+
+                    <path stroke-linecap="round"
+                          d="M8 8h8M8 12h5M8 16h8"/>
+
+                </svg>
+
+            </div>
+
+            <h3 class="font-bold text-slate-800 mt-4">
+                Notebook Evaluation
+            </h3>
+
+            <p class="text-sm
+                      leading-6
+                      text-slate-500
+                      mt-2">
+                Organize notebook experiments and evaluate
+                research workflows systematically.
+            </p>
+
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="glass rounded-2xl p-5
+                    hover:-translate-y-1
+                    hover:bg-white/75
+                    transition-all duration-300">
+
+            <div class="w-11 h-11
+                        rounded-xl
+                        bg-sky-500/10
+                        border border-sky-200/50
+                        flex items-center justify-center">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-sky-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/>
+
+                </svg>
+
+            </div>
+
+            <h3 class="font-bold text-slate-800 mt-4">
+                Live Tracking
+            </h3>
+
+            <p class="text-sm
+                      leading-6
+                      text-slate-500
+                      mt-2">
+                Follow experiment activity and performance
+                changes through live monitoring workflows.
+            </p>
+
+        </div>
+
+
+        <!-- Card 4 -->
+        <div class="glass rounded-2xl p-5
+                    hover:-translate-y-1
+                    hover:bg-white/75
+                    transition-all duration-300">
+
+            <div class="w-11 h-11
+                        rounded-xl
+                        bg-emerald-500/10
+                        border border-emerald-200/50
+                        flex items-center justify-center">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-emerald-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4Z"/>
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 12l2 2 4-4"/>
+
+                </svg>
+
+            </div>
+
+            <h3 class="font-bold text-slate-800 mt-4">
+                Explainable AI
+            </h3>
+
+            <p class="text-sm
+                      leading-6
+                      text-slate-500
+                      mt-2">
+                Support interpretable model analysis and
+                explainability-focused research workflows.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,1854 @@
+{% extends 'user/userbase.html' %}
+
+{% block title %}Research Dashboard | Edugen{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     USER DASHBOARD
+     Research-focused landing page for the proposed TACF-Net
+     retinal OCT classification workflow.
+========================================================= -->
+
+<div class="space-y-6">
+
+
+    <!-- =====================================================
+         HERO / WELCOME SECTION
+    ====================================================== -->
+
+    <section class="relative overflow-hidden rounded-[28px]
+                    glass-dark
+                    px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
+
+        <!-- Decorative glow -->
+        <div class="absolute -top-24 -right-24
+                    w-72 h-72
+                    rounded-full
+                    bg-indigo-500/20
+                    blur-3xl">
+        </div>
+
+        <div class="absolute -bottom-32 left-1/3
+                    w-80 h-80
+                    rounded-full
+                    bg-violet-500/10
+                    blur-3xl">
+        </div>
+
+
+        <div class="relative z-10
+                    grid grid-cols-1
+                    lg:grid-cols-[1fr_auto]
+                    gap-8
+                    items-center">
+
+
+            <!-- Hero content -->
+
+            <div>
+
+                <div class="inline-flex items-center gap-2
+                            rounded-full
+                            bg-white/10
+                            border border-white/10
+                            px-3 py-1.5
+                            mb-5">
+
+                    <span class="w-2 h-2
+                                 rounded-full
+                                 bg-emerald-400
+                                 animate-pulse">
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-bold
+                                 uppercase
+                                 tracking-[0.18em]
+                                 text-slate-300">
+
+                        Research Environment
+
+                    </span>
+
+                </div>
+
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl
+                           font-black
+                           tracking-tight
+                           leading-tight
+                           text-white">
+
+                    Welcome back,
+                    <span class="text-indigo-300">
+                        {{ user.username }}
+                    </span>
+
+                </h1>
+
+
+                <p class="mt-4
+                          max-w-3xl
+                          text-sm sm:text-base
+                          leading-7
+                          text-slate-300">
+
+                    Explore the proposed explainable multimodal retinal
+                    OCT classification workflow through automated and
+                    manual evaluation utilities.
+
+                </p>
+
+
+                <div class="mt-6
+                            flex flex-wrap
+                            gap-3">
+
+                    <a href="{% url 'userlivetracker' %}"
+                       class="btn-primary
+                              inline-flex
+                              items-center
+                              gap-2
+                              rounded-xl
+                              px-5 py-3
+                              text-sm
+                              font-bold
+                              text-white">
+
+                        Launch Live Analysis
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 12h14M13 6l6 6-6 6"/>
+
+                        </svg>
+
+                    </a>
+
+
+                    <a href="{% url 'manuallivetrackers' %}"
+                       class="inline-flex
+                              items-center
+                              gap-2
+                              rounded-xl
+                              px-5 py-3
+                              text-sm
+                              font-bold
+                              text-white
+                              bg-white/10
+                              border border-white/10
+                              hover:bg-white/15
+                              transition">
+
+                        Manual Evaluation
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Research identity card -->
+
+            <div class="hidden sm:flex
+                        lg:flex
+                        w-full lg:w-[260px]
+                        rounded-2xl
+                        bg-white/5
+                        border border-white/10
+                        backdrop-blur-xl
+                        p-5
+                        flex-col
+                        gap-4">
+
+                <div class="flex items-center justify-between">
+
+                    <span class="text-[10px]
+                                 uppercase
+                                 tracking-widest
+                                 font-bold
+                                 text-slate-400">
+
+                        Proposed System
+
+                    </span>
+
+                    <span class="text-[10px]
+                                 rounded-full
+                                 px-2 py-1
+                                 bg-indigo-400/10
+                                 text-indigo-300
+                                 border border-indigo-300/10">
+
+                        TACF-Net
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <p class="text-2xl
+                              font-black
+                              text-white">
+
+                        3 Branches
+
+                    </p>
+
+                    <p class="text-xs
+                              text-slate-400
+                              mt-1">
+
+                        EfficientNet-B3 · Swin · ViT
+
+                    </p>
+
+                </div>
+
+
+                <div class="h-px
+                            bg-white/10">
+                </div>
+
+
+                <div>
+
+                    <p class="text-2xl
+                              font-black
+                              text-white">
+
+                        8 Classes
+
+                    </p>
+
+                    <p class="text-xs
+                              text-slate-400
+                              mt-1">
+
+                        Retinal OCT classification
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PROPOSED SYSTEM OVERVIEW
+    ====================================================== -->
+
+    <section>
+
+        <div class="flex flex-col
+                    sm:flex-row
+                    sm:items-end
+                    justify-between
+                    gap-3
+                    mb-4">
+
+            <div>
+
+                <p class="text-[10px]
+                          font-black
+                          uppercase
+                          tracking-[0.2em]
+                          text-indigo-600">
+
+                    Proposed Architecture
+
+                </p>
+
+                <h2 class="mt-1
+                           text-2xl
+                           font-black
+                           tracking-tight
+                           text-slate-900">
+
+                    Explainable Multimodal Retinal Analysis
+
+                </h2>
+
+            </div>
+
+
+            <p class="max-w-xl
+                      text-xs
+                      leading-5
+                      text-slate-500">
+
+                The proposed workflow combines complementary visual
+                representations instead of depending on a single
+                feature extractor.
+
+            </p>
+
+        </div>
+
+
+        <div class="grid grid-cols-1
+                    sm:grid-cols-2
+                    lg:grid-cols-3
+                    gap-4">
+
+
+            <!-- EfficientNet -->
+
+            <div class="glass
+                        rounded-2xl
+                        p-5
+                        group
+                        hover:-translate-y-1
+                        transition-all
+                        duration-300">
+
+                <div class="flex items-start
+                            justify-between">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-indigo-500/10
+                                flex items-center
+                                justify-center
+                                text-indigo-600">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <rect x="3"
+                                  y="3"
+                                  width="18"
+                                  height="18"
+                                  rx="3"/>
+
+                            <path stroke-linecap="round"
+                                  d="M7 16l3-4 3 2 4-6"/>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span class="text-[9px]
+                                 font-black
+                                 uppercase
+                                 tracking-widest
+                                 text-slate-400">
+
+                        Branch 01
+
+                    </span>
+
+                </div>
+
+
+                <h3 class="mt-5
+                           text-lg
+                           font-black
+                           text-slate-900">
+
+                    EfficientNet-B3
+
+                </h3>
+
+
+                <p class="mt-2
+                          text-xs
+                          leading-6
+                          text-slate-500">
+
+                    Extracts fine-grained and local retinal texture
+                    and structural information from OCT images.
+
+                </p>
+
+
+                <div class="mt-4
+                            flex items-center
+                            gap-2">
+
+                    <span class="w-1.5 h-1.5
+                                 rounded-full
+                                 bg-indigo-500">
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-bold
+                                 text-slate-500">
+
+                        Local feature representation
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Swin Transformer -->
+
+            <div class="glass
+                        rounded-2xl
+                        p-5
+                        group
+                        hover:-translate-y-1
+                        transition-all
+                        duration-300">
+
+                <div class="flex items-start
+                            justify-between">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-violet-500/10
+                                flex items-center
+                                justify-center
+                                text-violet-600">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span class="text-[9px]
+                                 font-black
+                                 uppercase
+                                 tracking-widest
+                                 text-slate-400">
+
+                        Branch 02
+
+                    </span>
+
+                </div>
+
+
+                <h3 class="mt-5
+                           text-lg
+                           font-black
+                           text-slate-900">
+
+                    Swin Transformer
+
+                </h3>
+
+
+                <p class="mt-2
+                          text-xs
+                          leading-6
+                          text-slate-500">
+
+                    Captures hierarchical relationships between
+                    retinal structures across different spatial scales.
+
+                </p>
+
+
+                <div class="mt-4
+                            flex items-center
+                            gap-2">
+
+                    <span class="w-1.5 h-1.5
+                                 rounded-full
+                                 bg-violet-500">
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-bold
+                                 text-slate-500">
+
+                        Hierarchical representation
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ViT -->
+
+            <div class="glass
+                        rounded-2xl
+                        p-5
+                        group
+                        hover:-translate-y-1
+                        transition-all
+                        duration-300">
+
+                <div class="flex items-start
+                            justify-between">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-sky-500/10
+                                flex items-center
+                                justify-center
+                                text-sky-600">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <circle cx="12"
+                                    cy="12"
+                                    r="8"/>
+
+                            <circle cx="12"
+                                    cy="12"
+                                    r="2"/>
+
+                            <path stroke-linecap="round"
+                                  d="M12 4v6M20 12h-6M12 20v-6M4 12h6"/>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span class="text-[9px]
+                                 font-black
+                                 uppercase
+                                 tracking-widest
+                                 text-slate-400">
+
+                        Branch 03
+
+                    </span>
+
+                </div>
+
+
+                <h3 class="mt-5
+                           text-lg
+                           font-black
+                           text-slate-900">
+
+                    ViT-B/16
+
+                </h3>
+
+
+                <p class="mt-2
+                          text-xs
+                          leading-6
+                          text-slate-500">
+
+                    Learns global representations and long-range
+                    relationships between regions of the OCT image.
+
+                </p>
+
+
+                <div class="mt-4
+                            flex items-center
+                            gap-2">
+
+                    <span class="w-1.5 h-1.5
+                                 rounded-full
+                                 bg-sky-500">
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-bold
+                                 text-slate-500">
+
+                        Global representation
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FUSION PIPELINE
+    ====================================================== -->
+
+    <section class="glass
+                    rounded-[24px]
+                    p-5 sm:p-7">
+
+        <div class="flex flex-col
+                    lg:flex-row
+                    lg:items-center
+                    gap-6">
+
+
+            <!-- Heading -->
+
+            <div class="lg:w-[260px] shrink-0">
+
+                <span class="inline-flex
+                             rounded-full
+                             bg-indigo-500/10
+                             border border-indigo-200/50
+                             px-3 py-1
+                             text-[9px]
+                             font-black
+                             uppercase
+                             tracking-widest
+                             text-indigo-600">
+
+                    Core Contribution
+
+                </span>
+
+
+                <h2 class="mt-3
+                           text-xl
+                           font-black
+                           text-slate-900">
+
+                    Cross-Branch Fusion
+
+                </h2>
+
+
+                <p class="mt-2
+                          text-xs
+                          leading-5
+                          text-slate-500">
+
+                    The architecture moves beyond simple ensemble
+                    concatenation by learning interactions between
+                    the three feature branches.
+
+                </p>
+
+            </div>
+
+
+            <!-- Pipeline -->
+
+            <div class="flex-1
+                        grid grid-cols-1
+                        sm:grid-cols-2
+                        lg:grid-cols-4
+                        gap-3">
+
+
+                <div class="rounded-xl
+                            bg-slate-50/70
+                            border border-slate-200/70
+                            p-4">
+
+                    <span class="text-[9px]
+                                 font-black
+                                 text-indigo-600">
+                        01
+                    </span>
+
+                    <h4 class="mt-2
+                               text-sm
+                               font-black
+                               text-slate-800">
+
+                        Feature Alignment
+
+                    </h4>
+
+                    <p class="mt-1
+                              text-[10px]
+                              leading-5
+                              text-slate-500">
+
+                        Branch features are projected into a common
+                        representation space.
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-slate-50/70
+                            border border-slate-200/70
+                            p-4">
+
+                    <span class="text-[9px]
+                                 font-black
+                                 text-violet-600">
+                        02
+                    </span>
+
+                    <h4 class="mt-2
+                               text-sm
+                               font-black
+                               text-slate-800">
+
+                        Cross Attention
+
+                    </h4>
+
+                    <p class="mt-1
+                              text-[10px]
+                              leading-5
+                              text-slate-500">
+
+                        EfficientNet, Swin and ViT representations
+                        interact through attention.
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-slate-50/70
+                            border border-slate-200/70
+                            p-4">
+
+                    <span class="text-[9px]
+                                 font-black
+                                 text-sky-600">
+                        03
+                    </span>
+
+                    <h4 class="mt-2
+                               text-sm
+                               font-black
+                               text-slate-800">
+
+                        Adaptive Fusion
+
+                    </h4>
+
+                    <p class="mt-1
+                              text-[10px]
+                              leading-5
+                              text-slate-500">
+
+                        Learned branch weights determine how much
+                        each representation contributes.
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-slate-50/70
+                            border border-slate-200/70
+                            p-4">
+
+                    <span class="text-[9px]
+                                 font-black
+                                 text-emerald-600">
+                        04
+                    </span>
+
+                    <h4 class="mt-2
+                               text-sm
+                               font-black
+                               text-slate-800">
+
+                        8-Class Output
+
+                    </h4>
+
+                    <p class="mt-1
+                              text-[10px]
+                              leading-5
+                              text-slate-500">
+
+                        The refined representation is passed to
+                        the final eight-class classifier.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         EXPLAINABILITY + EVALUATION
+    ====================================================== -->
+
+    <section class="grid grid-cols-1
+                    lg:grid-cols-2
+                    gap-5">
+
+
+        <!-- Explainability -->
+
+        <div class="glass
+                    rounded-[24px]
+                    p-6">
+
+            <div class="flex items-center
+                        justify-between">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-amber-500/10
+                                flex items-center
+                                justify-center
+                                text-amber-600">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M9.5 18h5M10 21h4"/>
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M8 14.5c-1.3-1-2-2.5-2-4.2a6 6 0 1112 0c0 1.7-.7 3.2-2 4.2-.8.6-1.2 1.1-1.3 2H9.3c-.1-.9-.5-1.4-1.3-2z"/>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div>
+
+                        <p class="text-[9px]
+                                  uppercase
+                                  tracking-widest
+                                  font-black
+                                  text-amber-600">
+
+                            Explainability
+
+                        </p>
+
+                        <h3 class="text-lg
+                                   font-black
+                                   text-slate-900">
+
+                            Understand the Prediction
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="mt-4
+                      text-xs
+                      leading-6
+                      text-slate-500">
+
+                The proposed workflow includes branch-specific
+                visual explanations so that highlighted retinal
+                regions can be compared across the different
+                feature extractors.
+
+            </p>
+
+
+            <div class="mt-5
+                        space-y-2">
+
+
+                <div class="flex items-center
+                            justify-between
+                            rounded-xl
+                            bg-slate-50/80
+                            border border-slate-200/60
+                            px-4 py-3">
+
+                    <span class="text-xs
+                                 font-bold
+                                 text-slate-700">
+
+                        EfficientNet-B3
+
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-semibold
+                                 text-indigo-600">
+
+                        Grad-CAM
+
+                    </span>
+
+                </div>
+
+
+                <div class="flex items-center
+                            justify-between
+                            rounded-xl
+                            bg-slate-50/80
+                            border border-slate-200/60
+                            px-4 py-3">
+
+                    <span class="text-xs
+                                 font-bold
+                                 text-slate-700">
+
+                        Swin Transformer
+
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-semibold
+                                 text-violet-600">
+
+                        Attention Visualization
+
+                    </span>
+
+                </div>
+
+
+                <div class="flex items-center
+                            justify-between
+                            rounded-xl
+                            bg-slate-50/80
+                            border border-slate-200/60
+                            px-4 py-3">
+
+                    <span class="text-xs
+                                 font-bold
+                                 text-slate-700">
+
+                        ViT-B/16
+
+                    </span>
+
+                    <span class="text-[10px]
+                                 font-semibold
+                                 text-sky-600">
+
+                        Attention / Attribution
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Evaluation -->
+
+        <div class="glass
+                    rounded-[24px]
+                    p-6">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-emerald-500/10
+                            flex items-center
+                            justify-center
+                            text-emerald-600">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-5 h-5"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M4 19V5M4 19h16"/>
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M7 15l3-4 3 2 4-6"/>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-widest
+                              font-black
+                              text-emerald-600">
+
+                        Model Evaluation
+
+                    </p>
+
+                    <h3 class="text-lg
+                               font-black
+                               text-slate-900">
+
+                        Performance & Robustness
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <p class="mt-4
+                      text-xs
+                      leading-6
+                      text-slate-500">
+
+                Evaluation is designed to go beyond accuracy and
+                inspect complementary performance characteristics
+                of the retinal classification system.
+
+            </p>
+
+
+            <div class="mt-5
+                        grid grid-cols-2
+                        gap-2">
+
+
+                <div class="rounded-xl
+                            bg-emerald-500/5
+                            border border-emerald-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Metric
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        Accuracy
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-indigo-500/5
+                            border border-indigo-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Metric
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        Macro-F1
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-violet-500/5
+                            border border-violet-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Metric
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        AUROC
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-sky-500/5
+                            border border-sky-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Analysis
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        Confusion Matrix
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-amber-500/5
+                            border border-amber-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Metric
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        Precision / Recall
+
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl
+                            bg-rose-500/5
+                            border border-rose-500/10
+                            p-3">
+
+                    <p class="text-[9px]
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-slate-400">
+
+                        Analysis
+
+                    </p>
+
+                    <p class="mt-1
+                              text-xs
+                              font-black
+                              text-slate-800">
+
+                        ROC Curves
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TRACKING UTILITIES
+    ====================================================== -->
+
+    <section>
+
+        <div class="flex items-end
+                    justify-between
+                    mb-4">
+
+            <div>
+
+                <p class="text-[10px]
+                          font-black
+                          uppercase
+                          tracking-[0.2em]
+                          text-indigo-600">
+
+                    Research Utilities
+
+                </p>
+
+                <h2 class="mt-1
+                           text-2xl
+                           font-black
+                           text-slate-900">
+
+                    Choose Your Analysis Mode
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-1
+                    md:grid-cols-2
+                    gap-5">
+
+
+            <!-- Automated Tracker -->
+
+            <article class="glass
+                            rounded-[24px]
+                            p-6
+                            relative
+                            overflow-hidden
+                            group
+                            hover:-translate-y-1
+                            transition-all
+                            duration-300">
+
+                <div class="absolute
+                            top-0 right-0
+                            w-32 h-32
+                            rounded-full
+                            bg-indigo-500/10
+                            blur-3xl">
+                </div>
+
+
+                <div class="relative z-10">
+
+                    <div class="flex items-start
+                                justify-between">
+
+                        <div class="w-12 h-12
+                                    rounded-2xl
+                                    bg-indigo-500/10
+                                    flex items-center
+                                    justify-center
+                                    text-indigo-600">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M3 12h4l2-6 4 12 2-6h6"/>
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="inline-flex
+                                     items-center
+                                     gap-1.5
+                                     rounded-full
+                                     bg-emerald-500/10
+                                     border border-emerald-500/10
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-black
+                                     uppercase
+                                     tracking-wider
+                                     text-emerald-600">
+
+                            <span class="w-1.5 h-1.5
+                                         rounded-full
+                                         bg-emerald-500
+                                         animate-pulse">
+                            </span>
+
+                            Automated
+
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="mt-5
+                               text-xl
+                               font-black
+                               text-slate-900">
+
+                        Automated Live Tracker
+
+                    </h3>
+
+
+                    <p class="mt-2
+                              text-sm
+                              leading-6
+                              text-slate-500">
+
+                        Monitor the model workflow through live
+                        telemetry and automated evaluation outputs.
+                        This mode is intended for observing the
+                        running analysis pipeline and its metrics.
+
+                    </p>
+
+
+                    <div class="mt-5
+                                flex flex-wrap
+                                gap-2">
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Live Telemetry
+
+                        </span>
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Metrics
+
+                        </span>
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Model Monitoring
+
+                        </span>
+
+                    </div>
+
+
+                    <a href="{% url 'userlivetracker' %}"
+                       class="btn-primary
+                              mt-6
+                              w-full
+                              inline-flex
+                              justify-center
+                              items-center
+                              gap-2
+                              rounded-xl
+                              px-4 py-3
+                              text-sm
+                              font-bold
+                              text-white">
+
+                        Launch Live Tracker
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 12h14M13 6l6 6-6 6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- Manual Tracker -->
+
+            <article class="glass
+                            rounded-[24px]
+                            p-6
+                            relative
+                            overflow-hidden
+                            group
+                            hover:-translate-y-1
+                            transition-all
+                            duration-300">
+
+                <div class="absolute
+                            top-0 right-0
+                            w-32 h-32
+                            rounded-full
+                            bg-violet-500/10
+                            blur-3xl">
+                </div>
+
+
+                <div class="relative z-10">
+
+                    <div class="flex items-start
+                                justify-between">
+
+                        <div class="w-12 h-12
+                                    rounded-2xl
+                                    bg-violet-500/10
+                                    flex items-center
+                                    justify-center
+                                    text-violet-600">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <rect x="4"
+                                      y="3"
+                                      width="16"
+                                      height="18"
+                                      rx="2"/>
+
+                                <path stroke-linecap="round"
+                                      d="M8 7h8M8 11h8M8 15h5"/>
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="rounded-full
+                                     bg-violet-500/10
+                                     border border-violet-500/10
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-black
+                                     uppercase
+                                     tracking-wider
+                                     text-violet-600">
+
+                            Interactive
+
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="mt-5
+                               text-xl
+                               font-black
+                               text-slate-900">
+
+                        Manual Tracker
+
+                    </h3>
+
+
+                    <p class="mt-2
+                              text-sm
+                              leading-6
+                              text-slate-500">
+
+                        Provide custom analysis parameters manually
+                        and inspect the resulting model outputs.
+                        This mode provides controlled interaction
+                        with the tracking workflow.
+
+                    </p>
+
+
+                    <div class="mt-5
+                                flex flex-wrap
+                                gap-2">
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Custom Input
+
+                        </span>
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Evaluation
+
+                        </span>
+
+                        <span class="rounded-lg
+                                     bg-slate-100/80
+                                     px-2.5 py-1
+                                     text-[9px]
+                                     font-bold
+                                     text-slate-500">
+
+                            Output Analysis
+
+                        </span>
+
+                    </div>
+
+
+                    <a href="{% url 'manuallivetrackers' %}"
+                       class="mt-6
+                              w-full
+                              inline-flex
+                              justify-center
+                              items-center
+                              gap-2
+                              rounded-xl
+                              px-4 py-3
+                              text-sm
+                              font-bold
+                              text-violet-700
+                              bg-violet-500/10
+                              border border-violet-500/10
+                              hover:bg-violet-500/15
+                              transition">
+
+                        Open Manual Tracker
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 12h14M13 6l6 6-6 6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESEARCH PIPELINE
+    ====================================================== -->
+
+    <section class="glass
+                    rounded-[24px]
+                    p-6 sm:p-7">
+
+        <div class="flex flex-col
+                    sm:flex-row
+                    sm:items-center
+                    justify-between
+                    gap-4
+                    mb-6">
+
+            <div>
+
+                <p class="text-[10px]
+                          font-black
+                          uppercase
+                          tracking-[0.2em]
+                          text-slate-400">
+
+                    Research Workflow
+
+                </p>
+
+                <h2 class="mt-1
+                           text-xl
+                           font-black
+                           text-slate-900">
+
+                    Proposed Analysis Journey
+
+                </h2>
+
+            </div>
+
+
+            <span class="rounded-full
+                         bg-slate-100
+                         px-3 py-1.5
+                         text-[9px]
+                         font-black
+                         uppercase
+                         tracking-wider
+                         text-slate-500">
+
+                Dataset → Model → Explainability
+
+            </span>
+
+        </div>
+
+
+        <div class="grid grid-cols-2
+                    md:grid-cols-5
+                    gap-3">
+
+
+            <div class="relative
+                        rounded-xl
+                        bg-slate-50/70
+                        border border-slate-200/60
+                        p-4">
+
+                <span class="text-[9px]
+                             font-black
+                             text-indigo-600">
+                    01
+                </span>
+
+                <p class="mt-2
+                          text-xs
+                          font-black
+                          text-slate-800">
+
+                    Dataset
+
+                </p>
+
+                <p class="mt-1
+                          text-[9px]
+                          leading-4
+                          text-slate-400">
+
+                    Verification & preprocessing
+
+                </p>
+
+            </div>
+
+
+            <div class="rounded-xl
+                        bg-slate-50/70
+                        border border-slate-200/60
+                        p-4">
+
+                <span class="text-[9px]
+                             font-black
+                             text-violet-600">
+                    02
+                </span>
+
+                <p class="mt-2
+                          text-xs
+                          font-black
+                          text-slate-800">
+
+                    Backbones
+
+                </p>
+
+                <p class="mt-1
+                          text-[9px]
+                          leading-4
+                          text-slate-400">
+
+                    EfficientNet · Swin · ViT
+
+                </p>
+
+            </div>
+
+
+            <div class="rounded-xl
+                        bg-slate-50/70
+                        border border-slate-200/60
+                        p-4">
+
+                <span class="text-[9px]
+                             font-black
+                             text-sky-600">
+                    03
+                </span>
+
+                <p class="mt-2
+                          text-xs
+                          font-black
+                          text-slate-800">
+
+                    Fusion
+
+                </p>
+
+                <p class="mt-1
+                          text-[9px]
+                          leading-4
+                          text-slate-400">
+
+                    Cross-attention & adaptive weighting
+
+                </p>
+
+            </div>
+
+
+            <div class="rounded-xl
+                        bg-slate-50/70
+                        border border-slate-200/60
+                        p-4">
+
+                <span class="text-[9px]
+                             font-black
+                             text-amber-600">
+                    04
+                </span>
+
+                <p class="mt-2
+                          text-xs
+                          font-black
+                          text-slate-800">
+
+                    Evaluation
+
+                </p>
+
+                <p class="mt-1
+                          text-[9px]
+                          leading-4
+                          text-slate-400">
+
+                    Metrics & confusion analysis
+
+                </p>
+
+            </div>
+
+
+            <div class="rounded-xl
+                        bg-slate-50/70
+                        border border-slate-200/60
+                        p-4
+                        col-span-2
+                        md:col-span-1">
+
+                <span class="text-[9px]
+                             font-black
+                             text-emerald-600">
+                    05
+                </span>
+
+                <p class="mt-2
+                          text-xs
+                          font-black
+                          text-slate-800">
+
+                    Explainability
+
+                </p>
+
+                <p class="mt-1
+                          text-[9px]
+                          leading-4
+                          text-slate-400">
+
+                    Visual attribution comparison
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

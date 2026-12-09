@@ -1,0 +1,15 @@
+{% extends 'user/userbase.html' %}
+
+{% block title %}Live Tracker - Edugen{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+    <h2 class="text-xl font-bold text-slate-900 mb-2">Live Automated Tracker</h2>
+    <p class="text-sm text-slate-500">Live stream feedback monitor.</p>
+</div>
+
+<div class="bg-slate-900 rounded-xl p-8 text-center text-slate-400 min-h-[350px] flex flex-col items-center justify-center border border-slate-800">
+    <div class="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+    <p class="text-slate-300 font-medium">Listening for live video/data feed...</p>
+</div>
+{% endblock %}

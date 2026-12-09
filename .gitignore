@@ -1,0 +1,28 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Local database
+db.sqlite3
+
+# User uploads
+media/
+
+# Dataset images
+model/test/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Logs
+*.log
